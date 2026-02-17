@@ -6,34 +6,47 @@ _GitHub Actions ワークフローを作成して実行しましょう。_
 
 </header>
 
-## ようこそ
+## ステップ 1: ワークフローファイルを作成する
 
-自動化は業務プロセスの効率化の鍵であり、[GitHub Actions](https://docs.github.com/actions) はワークフローを強化する最適な方法です。
+_「Hello GitHub Actions」へようこそ！ :wave:_
 
-- **対象者**：開発者、DevOps エンジニア、学生、マネージャー、チーム、GitHub ユーザー。
-- **学習内容**：ワークフローファイルの作成方法、ワークフローのトリガー方法、ワークフローログの確認方法。
-- **構築するもの**：Markdown ファイル内の絵文字ショートコード参照をチェックする Actions ワークフロー。
-- **前提条件**：このコースでは、Issue や Pull Request の操作、ファイルの編集を行います。事前に [GitHub入門](https://github.com/kuboctopus/introduction-to-github) コースを受講することをお勧めします。
-- **所要時間**: このコースは2時間以内で修了できます。
+**_GitHub Actions_ とは？**: GitHub Actions は、チームのソフトウェアワークフローのほぼすべての側面を自動化できる柔軟な方法です。テストの自動化、継続的なデプロイ、コードレビュー、問題やプルリクエストの管理など、さまざまな機能を備えています。さらに優れた点は、これらのワークフローがリポジトリにコードとして保存され、チーム間で簡単に共有・再利用できることです。詳細については、以下のリソースをご覧ください。
 
-このコースでは、以下の内容を学習します。
+- GitHub Actions の機能ページについては、[GitHub Actions](https://github.com/features/actions) をご覧ください。
+- 「GitHub Actions」のユーザードキュメントについては、[GitHub Actions](https://docs.github.com/actions) をご覧ください。
 
-1. ワークフローを作成する
-2. ジョブを追加する
-3. 実行ステップを追加する
-4. プルリクエストをマージする
-5. ワークフローの効果を確認する
+**_ワークフロー_ とは？**: ワークフローとは、1 つ以上のジョブを実行する、設定可能な自動化プロセスです。ワークフローは `.github/workflows` ディレクトリ内の特別なファイルで定義され、選択したイベントに基づいて実行されます。この演習では、`pull_request` イベントを使用します。
 
-### このコースの開始方法
+- ワークフロー、ジョブ、イベントの詳細については、「[GitHub Actions を理解する](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions)」を参照してください。
+- `pull_request` イベントを使用する前に詳細を知りたい場合は、「[pull_request](https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#pull_request)」を参照してください。
 
-[![start-course](https://user-images.githubusercontent.com/1221423/235727646-4a590299-ffe5-480d-8cd5-8194ea184546.svg)](https://github.com/new?template_owner=kuboctopus&template_name=hello-github-actions&owner=%40me&name=skills-hello-github-actions&description=My+clone+repository&visibility=public)
+開始するために、新しいリポジトリで Actions ワークフローを実行し、作業用の `welcome-workflow` というブランチを作成しました。
 
-1. **Start course** を右クリックし、リンクを新しいタブで開きます。
-2. 新しいタブでは、ほとんどのプロンプトが自動的に入力されます。
-- オーナーとして、個人アカウントまたはリポジトリをホストする組織を選択します。
-- プライベートリポジトリは [Actions の分単位での課金](https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions) が発生するため、パブリックリポジトリを作成することをお勧めします。
-- 下にスクロールし、フォームの下部にある [**Create repository**] ボタンをクリックします。
-3. 新しいリポジトリが作成されたら、約 20 秒待ってからページを更新します。新しいリポジトリの README に記載されている手順に従ってください。
+### :keyboard: アクティビティ: ワークフローファイルの作成
+
+1. 新しいブラウザタブを開き、同じリポジトリに移動します。次に、このタブの指示を読みながら、2つ目のタブの手順を実行します。
+1. プルリクエストを作成します。このプルリクエストには、このコースのこのパートで行うすべての変更が含まれます。
+
+[**Pull Requests**] タブをクリックし、[**New pull request**] をクリックして、`base: main` と `compare:welcome-workflow` を設定し、[**Create pull request**] をクリックして、もう一度 [**Create pull request**] をクリックします。
+
+1. [**Code**] タブに移動します。
+1. [**main**] ブランチのドロップダウンから、[**welcome-workflow**] ブランチをクリックします。
+1. `.github/workflows/` フォルダに移動し、[**Add file**] を選択して [**Create new file**] をクリックします。
+1. 「**ファイル名**」フィールドに「welcome.yml」と入力します。
+1. 「welcome.yml」ファイルに以下の内容を追加します。
+
+```yaml copy
+name: Post welcome comment
+on:
+pull_request:
+types: [opened]
+permissions:
+pull-requests: write
+```
+
+1. 変更をコミットするには、「**Commit changes**」をクリックします。
+2. コミットメッセージを入力し、「**Commit directly to the welcome-workflow branch**」を選択して、「**Commit changes**」をクリックします。
+3. 約 20 秒待ってから、このページ（手順を実行しているページ）を更新します。リポジトリ内の別の Actions ワークフロー（作成したワークフローではありません）が実行され、この README ファイルの内容が次のステップの指示に自動的に置き換えられます。
 
 <footer>
 
